@@ -188,8 +188,10 @@ footer{padding-block:22px}
 .lc-chips span{font-size:13px;border:1px solid var(--line);background:var(--card);border-radius:5px;padding:4px 9px}
 .lc-note{border-top:1px dashed #BDBAB0;padding:14px 16px 16px;background:var(--paper);display:flex;flex-direction:column;gap:8px}
 .lc-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.lc-note select,.lc-note textarea{font:inherit;font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-.lc-note textarea{width:100%;resize:vertical}
+.lc-st{font-size:14px;font-weight:600;border:1.5px solid;border-radius:8px;padding:6px 12px}
+.lc-st.ok{color:#1B7A4B;border-color:#1B7A4B;background:#E6F2EC}
+.lc-st.warn{color:#B4620A;border-color:#C9700A;background:#FBEFDF}
+.lc-memo{font-size:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:56px}
 @media (max-width:380px){.lc-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Outreach page: its own layout */
 .op-hero{padding-block:88px 84px}
@@ -410,17 +412,17 @@ footer{padding-block:22px}
       body:['Hello,','Congratulations on the new office. With the team growing and your annual client meet coming up, I thought this might be useful.','We put together branded client gift boxes and new-joiner welcome kits, priced per head and delivered to your office. Happy to send a few sample options with prices for both.','Regards,\n[Your name], [Your company]']}
   };
   var CARD = {
-    freight:{score:86,sub:'Spice exporter · Industrial area, Kochi · about 120 staff',dm:'Sample name',title:'Export & Logistics Manager',mobile:'+91 98XXX XXXXX',email:'exports@samplespice.example',also:'Sample name, Director of Operations',web:'samplespice.example',hours:'Mon–Sat 9 am–6 pm',
+    freight:{status:'Interested',stc:'ok',note:'Wants a rate for their next Jebel Ali shipment. Follow up next week with the rate sheet.',score:86,sub:'Spice exporter · Industrial area, Kochi · about 120 staff',dm:'Sample name',title:'Export & Logistics Manager',mobile:'+91 98XXX XXXXX',email:'exports@samplespice.example',also:'Sample name, Director of Operations',web:'samplespice.example',hours:'Mon–Sat 9 am–6 pm',
       why:'Ships every month, has just added new buyers in Europe, and uses more than one forwarder, so they are actively comparing rates.',
       signals:['Ships every month to the Gulf and Europe','New buyers added in Europe this year','Uses more than one forwarder today'],
       pitch:['Kochi to Jebel Ali rates','Export document handling','One trial shipment'],
       how:'Open with a rate comparison on their busiest lane, Kochi to Jebel Ali. Offer to handle export documents and suggest one trial shipment.'},
-    solar:{score:84,sub:'Spinning mill · SIDCO estate, Coimbatore · about 300 staff',dm:'Sample name',title:'Plant Head',mobile:'+91 94XXX XXXXX',email:'plant@sampletextiles.example',also:'Sample name, Finance Manager',web:'sampletextiles.example',hours:'Mon–Sat 8 am–8 pm',
+    solar:{status:'Follow up',stc:'warn',note:'Asked for a payback estimate on last month’s power bill. Send it Monday, call back Wednesday.',score:84,sub:'Spinning mill · SIDCO estate, Coimbatore · about 300 staff',dm:'Sample name',title:'Plant Head',mobile:'+91 94XXX XXXXX',email:'plant@sampletextiles.example',also:'Sample name, Finance Manager',web:'sampletextiles.example',hours:'Mon–Sat 8 am–8 pm',
       why:'Around 50,000 sq ft of open flat roof, runs two shifts a day, and pays commercial power rates. Rooftop solar would pay back fast here.',
       signals:['Runs two shifts a day','About 50,000 sq ft of open flat roof','Pays commercial power rates'],
       pitch:['Rooftop solar plant','Pay-per-unit plan','Net metering setup'],
       how:'Lead with a payback estimate on their own power bill. Offer ownership and pay-per-unit options, and explain net metering in plain numbers.'},
-    gift:{score:82,sub:'IT company · Cyberpark, Calicut · about 120 staff',dm:'Sample name',title:'HR & Admin Manager',mobile:'+91 90XXX XXXXX',email:'hr@sampletech.example',also:'Sample name, Office Admin Lead',web:'sampletech.example',hours:'Mon–Fri 9:30 am–6:30 pm',
+    gift:{status:'Called',stc:'warn',note:'Spoke to the HR manager. Client meet is in March. Send three gift box options with prices.',score:82,sub:'IT company · Cyberpark, Calicut · about 120 staff',dm:'Sample name',title:'HR & Admin Manager',mobile:'+91 90XXX XXXXX',email:'hr@sampletech.example',also:'Sample name, Office Admin Lead',web:'sampletech.example',hours:'Mon–Fri 9:30 am–6:30 pm',
       why:'Hiring fast, opening a second office this year, and hosts a yearly client meet. Companies this size buy client gifts and new-joiner kits.',
       signals:['Hiring for 20+ roles','Second office opening this year','Yearly client meet'],
       pitch:['Client gift boxes','New-joiner welcome kits','Branded diaries and bottles'],
@@ -442,7 +444,7 @@ footer{padding-block:22px}
     '<div class="lc-block"><span class="lc-label">Buying signals</span><div class="lc-sig"><ul>'+c.signals.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul></div></div>'+
     '<div class="lc-block"><span class="lc-label">What to pitch</span><div class="lc-chips">'+c.pitch.map(function(s){return '<span>'+esc(s)+'</span>';}).join('')+'</div></div>'+
     '<div class="lc-block"><span class="lc-label">How to sell</span><p>'+esc(c.how)+'</p></div></div>'+
-    '<div class="lc-note"><div class="lc-row"><span class="lc-label">Status</span><select class="lc-st" aria-label="Status"><option>Not contacted</option><option>Called</option><option>Visited</option><option>Interested</option><option>Follow up</option><option>Not our client</option></select></div><span class="lc-label">Things to remember</span><textarea rows="2" aria-label="Things to remember" placeholder="Write what happened, who you spoke to, when to call back"></textarea></div>';
+    '<div class="lc-note"><div class="lc-row"><span class="lc-label">Status</span><span class="lc-st '+c.stc+'">'+esc(c.status)+'</span></div><span class="lc-label">Things to remember</span><p class="lc-memo">'+esc(c.note)+'</p></div>';
   }
   var map = {title:'ex-title',brief:'ex-brief',subj:'m-subj'};
   function show(d,k){
