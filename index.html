@@ -151,6 +151,12 @@ footer{padding-block:22px}
 .foot a{text-decoration:none}
 .foot a:hover{color:var(--ink)}
 
+/* No black buttons: orange fill, white text */
+.btn-dark{background:var(--accent);color:#fff}
+.btn-dark:hover{background:#D95A10}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chk input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-line:hover,.row .v a.btn-line:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 /* Outreach page: its own layout */
 .op-hero{padding-block:88px 84px}
 .op-hero .eyebrow .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;border-radius:4px;padding:2px 7px;margin-left:10px;background:var(--accent);color:#fff}
