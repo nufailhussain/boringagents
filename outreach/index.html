@@ -150,6 +150,52 @@ footer{padding-block:22px}
 .mail .mb{padding:18px 22px;font-size:15px;display:grid;gap:12px}
 .foot a{text-decoration:none}
 .foot a:hover{color:var(--ink)}
+
+/* Outreach page: its own layout */
+.op-hero{background:var(--ink);color:#EDEBE4;padding-block:88px 84px}
+.op-hero .crumb,.op-hero .eyebrow{color:#A9A79E}
+.op-hero .crumb:hover{color:#fff}
+.op-hero .eyebrow .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;border-radius:4px;padding:2px 7px;margin-left:10px;background:var(--accent);color:#fff}
+.op-hero h1{color:#fff;font-size:clamp(34px,5.2vw,56px);max-width:20ch;line-height:1.05}
+.op-letter{columns:2;column-gap:56px;margin-top:40px;padding-top:28px;border-top:1px solid #3A3934;font-size:17px}
+.op-letter p{margin-bottom:20px;break-inside:avoid}
+.op-strong{color:#fff;font-weight:600;font-size:20px;letter-spacing:-.01em}
+.btn-orange{background:var(--accent);color:#fff}
+.btn-orange:hover{background:#D95A10}
+.btn-ghost{background:transparent;color:#fff;border:1px solid #5F5E57}
+.btn-ghost:hover{border-color:#fff}
+.op-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 80px;align-items:end;margin-bottom:40px}
+.op-head .lede{margin-top:0}
+.op-agents{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.op-agent{padding:22px 22px 8px 0;border-right:1px solid var(--line)}
+.op-agent+.op-agent{padding-left:22px}
+.op-agent:last-child{border-right:0}
+.op-num{display:block;font-size:52px;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--accent);margin-bottom:18px}
+.op-agent h3{font-size:19px;margin-bottom:8px}
+.op-agent p{font-size:15.5px;color:var(--muted)}
+.op-tint{background:var(--card)}
+.op-get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.op-get>div{padding-block:22px;border-top:1px solid #D9D7CD}
+.op-get h3{font-size:21px;margin-bottom:6px}
+.op-get p{font-size:16px;color:var(--muted)}
+.op-pill{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;border:1px solid #CFCDC3;border-radius:999px;padding:2px 8px;vertical-align:4px;margin-left:6px;color:var(--muted)}
+.op-steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;position:relative}
+.op-steps::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line)}
+.op-steps li{position:relative;padding-top:30px}
+.op-steps li::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--paper)}
+.op-steps span{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px}
+.op-steps p{font-size:15.5px}
+.op-ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+.op-ex .lead{background:#fff}
+.op-dark{background:var(--ink);color:#EDEBE4;text-align:center;padding-block:96px}
+.op-dark .eyebrow{color:#A9A79E}
+.op-dark h2{color:#fff;font-size:clamp(40px,6vw,64px)}
+.op-dark .big{margin-top:18px;color:#fff}
+.op-dark .lede{margin:14px auto 0;color:#BDBBB2}
+.op .cta{background:var(--card)}
+@media (max-width:900px){.op-agents{grid-template-columns:repeat(2,minmax(0,1fr))}.op-agent:nth-child(2){border-right:0}.op-agent:nth-child(3){padding-left:0}.op-agent:nth-child(n+3){border-top:1px solid var(--line)}.op-ex{grid-template-columns:1fr}.op-head{grid-template-columns:1fr}}
+@media (max-width:760px){.op-steps{grid-template-columns:1fr;gap:20px;padding-left:30px}.op-steps::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto}.op-steps li{padding-top:0}.op-steps li::before{left:-30px;top:2px}}
+@media (max-width:600px){.op-letter{columns:1}.op-get{grid-template-columns:1fr}.op-agents{grid-template-columns:1fr}.op-agent,.op-agent+.op-agent{padding-left:0;border-right:0}.op-agent:nth-child(n+2){border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -168,92 +214,84 @@ footer{padding-block:22px}
   </div>
 </header>
 
-<main id="top">
-  <section class="hero gutter">
-    <div class="intro">
+<main id="top" class="op">
+  <section class="op-hero gutter">
+    <div class="wrap">
         <a class="crumb" href="../#agents">← The workforce</a>
         <p class="eyebrow">Job 01 · Outreach<span class="tag">LIVE</span></p>
         <h1>What does a great sales team actually spend its day on?</h1>
-        <div class="letter">
+        <div class="op-letter">
           <p>Not closing. Most of it is finding the right companies, digging up the right contact, and writing the same email to a hundred strangers.</p>
           <p>That is the boring work of sales. It is necessary, it is repetitive, and it keeps your best people away from the conversations that win deals.</p>
           <p>Outreach is four AI agents that do it all day, every day, without getting bored. One finds the businesses most likely to buy from you. One learns everything about them. One writes to them in your name. And one can post a printed letter to the best of them.</p>
-          <p><strong>Your sales team gets back to closing the big deals.</strong></p>
+          <p class="op-strong">Your sales team gets back to closing the big deals.</p>
         </div>
         <div class="ctas">
-          <a class="btn btn-dark" href="#contact">Book a free call</a>
-          <a class="btn btn-soft" href="#example">See an example</a>
+          <a class="btn btn-orange" href="#contact">Book a free call</a>
+          <a class="btn btn-ghost" href="#example">See an example</a>
         </div>
     </div>
   </section>
 
   <section class="gutter" id="team">
-    <div class="wrap split">
-      <div class="side">
-        <p class="eyebrow">The agents</p>
-        <h2>Four AI agents. One mission.</h2>
+    <div class="wrap">
+      <div class="op-head">
+        <div><p class="eyebrow">The agents</p><h2>Four AI agents. One mission.</h2></div>
         <p class="lede">The mission: put you in front of the buyers most likely to say yes. Each AI agent does one job well, then hands the work to the next.</p>
       </div>
-      <div class="main">
-        <div class="rows">
-          <div class="row"><span class="k">01 · Finder agent</span><p class="v">Spots the businesses in your chosen city or region that are most likely to buy from you.</p></div>
-          <div class="row"><span class="k">02 · Research agent</span><p class="v">Takes the Finder’s list and learns everything about each business: who to contact, their phone, email and address, why they are hot, and how to sell to them.</p></div>
-          <div class="row"><span class="k">03 · Writer agent</span><p class="v">Turns that research into a personal email for each lead and sends it in your name. No copy-paste blasts, and you approve the tone.</p></div>
-          <div class="row"><span class="k">04 · Courier agent</span><p class="v">On request, has a personalised brochure or letter printed and posted to your best leads, so it lands on their desk.</p></div>
-        </div>
+      <div class="op-agents">
+        <div class="op-agent"><span class="op-num">01</span><h3>Finder agent</h3><p>Spots the businesses in your chosen city or region that are most likely to buy from you.</p></div>
+        <div class="op-agent"><span class="op-num">02</span><h3>Research agent</h3><p>Takes the Finder’s list and learns everything about each business: who to contact, their phone, email and address, why they are hot, and how to sell to them.</p></div>
+        <div class="op-agent"><span class="op-num">03</span><h3>Writer agent</h3><p>Turns that research into a personal email for each lead and sends it in your name. No copy-paste blasts, and you approve the tone.</p></div>
+        <div class="op-agent"><span class="op-num">04</span><h3>Courier agent</h3><p>On request, has a personalised brochure or letter printed and posted to your best leads, so it lands on their desk.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="gutter" id="get">
-    <div class="wrap split">
-      <div class="side">
-        <p class="eyebrow">What you get</p>
-        <h2>Pick one job, or let all four agents run.</h2>
+  <section class="gutter op-tint" id="get">
+    <div class="wrap">
+      <div class="op-head">
+        <div><p class="eyebrow">What you get</p><h2>Pick one job, or let all four agents run.</h2></div>
         <p class="lede">Each piece works on its own. Together, they take a city on a map all the way to a conversation with a buyer.</p>
       </div>
-      <div class="main">
-        <div class="rows">
-          <div class="row"><span class="k sans">Hot lead list</span><p class="v">A list of the businesses in your chosen city or area most likely to buy what you sell, ranked so the best come first.</p></div>
-          <div class="row"><span class="k sans">Lead research</span><p class="v">For every lead: the right contact, phone, email and address, plus why they are hot right now and how to sell to them.</p></div>
-          <div class="row"><span class="k sans">Personal emails</span><p class="v">An email written for each lead from that research, sent in your name. Replies come straight to you.</p></div>
-          <div class="row"><span class="k sans">Printed letters</span><p class="v">On request, a personalised brochure or letter printed and posted to your best leads. <span class="tag">On request</span></p></div>
-        </div>
+      <div class="op-get">
+        <div><h3>Hot lead list</h3><p>A list of the businesses in your chosen city or area most likely to buy what you sell, ranked so the best come first.</p></div>
+        <div><h3>Lead research</h3><p>For every lead: the right contact, phone, email and address, plus why they are hot right now and how to sell to them.</p></div>
+        <div><h3>Personal emails</h3><p>An email written for each lead from that research, sent in your name. Replies come straight to you.</p></div>
+        <div><h3>Printed letters <span class="op-pill">On request</span></h3><p>On request, a personalised brochure or letter printed and posted to your best leads.</p></div>
       </div>
     </div>
   </section>
 
   <section class="gutter" id="steps">
-    <div class="wrap split">
-      <div class="side">
-        <p class="eyebrow">How it runs</p>
-        <h2>From a short brief to buyers in your inbox.</h2>
-      </div>
-      <div class="main">
-        <div class="rows">
-          <div class="row"><span class="k">Step 1</span><p class="v">You share a short brief: what you sell, who buys it, and which city or region to target.</p></div>
-          <div class="row"><span class="k">Step 2</span><p class="v">The Finder agent builds the list. The Research agent fills in every lead.</p></div>
-          <div class="row"><span class="k">Step 3</span><p class="v">You check the list and approve the tone of the emails.</p></div>
-          <div class="row"><span class="k">Step 4</span><p class="v">The Writer agent sends the emails. If you asked for it, the Courier agent posts printed letters to the best leads.</p></div>
-          <div class="row"><span class="k">Step 5</span><p class="v">Interested buyers reply to you. Your team takes the calls and closes.</p></div>
-        </div>
-      </div>
+    <div class="wrap">
+      <p class="eyebrow">How it runs</p>
+      <h2>From a short brief to buyers in your inbox.</h2>
+      <ol class="op-steps">
+        <li><span>Step 1</span><p>You share a short brief: what you sell, who buys it, and which city or region to target.</p></li>
+        <li><span>Step 2</span><p>The Finder agent builds the list. The Research agent fills in every lead.</p></li>
+        <li><span>Step 3</span><p>You check the list and approve the tone of the emails.</p></li>
+        <li><span>Step 4</span><p>The Writer agent sends the emails. If you asked for it, the Courier agent posts printed letters to the best leads.</p></li>
+        <li><span>Step 5</span><p>Interested buyers reply to you. Your team takes the calls and closes.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section class="gutter" id="example">
-    <div class="wrap split">
-      <div class="side">
-        <p class="eyebrow">Example output</p>
-        <h2 id="ex-title">An export freight forwarder wants more shippers.</h2>
-        <div class="tabs" role="tablist" aria-label="Example leads">
-          <button class="tab" role="tab" id="tab-freight" aria-selected="true" data-ex="freight">Freight forwarder</button>
-          <button class="tab" role="tab" id="tab-solar" aria-selected="false" data-ex="solar">Solar installer</button>
-          <button class="tab" role="tab" id="tab-gift" aria-selected="false" data-ex="gift">Corporate gifting</button>
+  <section class="gutter op-tint" id="example">
+    <div class="wrap">
+      <div class="op-head">
+        <div><p class="eyebrow">Example output</p><h2 id="ex-title">An export freight forwarder wants more shippers.</h2></div>
+        <div>
+          <div class="tabs" role="tablist" aria-label="Example leads" style="margin-top:0">
+            <button class="tab" role="tab" id="tab-freight" aria-selected="true" data-ex="freight">Freight forwarder</button>
+            <button class="tab" role="tab" id="tab-solar" aria-selected="false" data-ex="solar">Solar installer</button>
+            <button class="tab" role="tab" id="tab-gift" aria-selected="false" data-ex="gift">Corporate gifting</button>
+          </div>
+          <p class="brief" id="ex-brief">Brief: “Export freight forwarder in Kochi. Find exporters who ship every month.” This is the kind of lead the AI agents hand back, and the email it sends.</p>
         </div>
-        <p class="brief" id="ex-brief">Brief: “Export freight forwarder in Kochi. Find exporters who ship every month.” This is the kind of lead the AI agents hand back, and the email it sends.</p>
       </div>
-      <div class="main" role="tabpanel" aria-live="polite">
+      <div class="op-ex" role="tabpanel" aria-live="polite">
+        <div>
         <p class="out-label">From the Finder and Research agents</p>
         <div class="lead">
           <div class="lead-head">
@@ -269,26 +307,25 @@ footer{padding-block:22px}
             <div class="f"><dt>How to sell</dt><dd id="lc-how">Open with a rate comparison on their busiest lane, Kochi to Jebel Ali. Offer to handle export documents and suggest one trial shipment.</dd></div>
           </dl>
         </div>
+        </div>
+        <div>
         <p class="out-label">From the Writer agent</p>
         <div class="mail">
           <div class="mh"><p><span>To</span><b id="m-to">Export &amp; Logistics Manager</b></p><p><span>Subject</span><b id="m-subj">A rate to compare on Kochi to Jebel Ali</b></p></div>
           <div class="mb" id="m-body"></div>
         </div>
         <p class="note">Sample data for illustration only. Not a real company.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="gutter" id="for">
-    <div class="wrap split">
-      <div class="side">
-        <p class="eyebrow">Built for</p>
-        <h2>B2B businesses.</h2>
-      </div>
-      <div class="main">
-        <p class="big">Where one new client pays for months of work.</p>
-        <p class="lede">Firms with large deal sizes and a small number of buyers who really matter. The AI agents find those few, learn what they need, and get you in front of them.</p>
-      </div>
+  <section class="gutter op-dark" id="for">
+    <div class="wrap">
+      <p class="eyebrow">Built for</p>
+      <h2>B2B businesses.</h2>
+      <p class="big">Where one new client pays for months of work.</p>
+      <p class="lede">Firms with large deal sizes and a small number of buyers who really matter. The AI agents find those few, learn what they need, and get you in front of them.</p>
     </div>
   </section>
 
