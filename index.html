@@ -157,11 +157,45 @@ footer{padding-block:22px}
 .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .chk input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn-line:hover,.row .v a.btn-line:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Sample buyer card (same design as the real lead list pages) */
+.lc{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
+.lc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.lc-num{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.lc-num b{font-size:22px;color:var(--ink);font-weight:500;letter-spacing:-.02em;margin-right:4px}
+.lc-badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.lc-badge{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;border-radius:4px;padding:3px 8px;white-space:nowrap}
+.lc-badge.hot{background:var(--accent);color:#fff}
+.lc-badge.score{border:1px solid var(--ink)}
+.lc-body{padding:16px;display:flex;flex-direction:column;gap:16px}
+.lc-who h3{font-size:22px}
+.lc-who p{color:var(--muted);font-size:14px;margin-top:4px}
+.lc-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.lc-act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid var(--ink);border-radius:8px;min-height:62px;padding:8px 4px;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}
+.lc-act svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lc-act.go{background:var(--accent);border-color:var(--accent);color:#fff}
+.lc-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 14px;margin:0}
+.lc-facts div{min-width:0}
+.lc-facts .hrs{grid-column:1 / -1;border-top:1px dashed #BDBAB0;padding-top:10px}
+.lc-facts dt,.lc-label{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;color:var(--muted)}
+.lc-facts dd{margin:2px 0 0;font-size:14.5px;font-weight:500;overflow-wrap:anywhere}
+.lc-facts dd.m{font-family:var(--mono);font-size:13px}
+.lc-block{display:flex;flex-direction:column;gap:5px}
+.lc-block p{font-size:14.5px}
+.lc-sig{background:var(--card);border-radius:8px;padding:12px 14px}
+.lc-sig ul{margin:0;padding-left:18px;font-size:14px;display:grid;gap:4px}
+.lc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.lc-chips span{font-size:13px;border:1px solid var(--line);background:var(--card);border-radius:5px;padding:4px 9px}
+.lc-note{border-top:1px dashed #BDBAB0;padding:14px 16px 16px;background:var(--paper);display:flex;flex-direction:column;gap:8px}
+.lc-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.lc-note select,.lc-note textarea{font:inherit;font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.lc-note textarea{width:100%;resize:vertical}
+@media (max-width:380px){.lc-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Outreach page: its own layout */
 .op-hero{padding-block:88px 84px}
 .op-hero .eyebrow .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;border-radius:4px;padding:2px 7px;margin-left:10px;background:var(--accent);color:#fff}
 .op-hero h1{font-size:clamp(34px,5.2vw,56px);max-width:20ch;line-height:1.05}
-.op-letter{columns:2;column-gap:56px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line);font-size:17px}
+.op-letter{max-width:640px;font-size:19px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
 .op-letter p{margin-bottom:20px;break-inside:avoid}
 .op-strong{font-weight:600;font-size:20px;letter-spacing:-.01em}
 .btn-orange{background:var(--accent);color:#fff}
