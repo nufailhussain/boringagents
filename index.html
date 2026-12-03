@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Boring Workforce is a team of AI agents that does the boring, repetitive work in your business. The Outreach team of four AI agents finds, researches and reaches premium B2B leads.">
+<meta name="description" content="Boring Workforce builds teams of AI agents that take over the boring, repetitive jobs in your business, so your people can do the work that grows it.">
 <meta property="og:title" content="Boring Workforce">
-<meta property="og:description" content="Let the AI agents do the boring work. You close the deals.">
+<meta property="og:description" content="Teams of AI agents that do the boring work in your business.">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Boring Workforce</title>
@@ -133,20 +133,35 @@ form.call{display:grid;gap:18px}
 footer{padding-block:22px}
 .foot{max-width:1040px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cursor{animation:none}}
+
+/* Team link + crumbs + sample email */
+.row .v .more{margin-top:14px}
+.btn-line{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.crumb{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-bottom:22px}
+.crumb:hover{color:var(--ink)}
+.hero .eyebrow .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;border-radius:4px;padding:2px 7px;margin-left:8px;background:var(--ink);color:#fff}
+.out-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:26px 0 8px}
+.out-label:first-child{margin-top:0}
+.mail{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.mail .mh{padding:12px 22px;border-bottom:1px solid var(--line);font-size:14.5px;display:grid;gap:2px}
+.mail .mh span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-block;width:72px}
+.mail .mb{padding:18px 22px;font-size:15px;display:grid;gap:12px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--ink)}
 </style>
 </head>
 <body>
 
-
-<div class="announce gutter"><a href="#contact"><b>NEW:</b> The Outreach team is live. Four AI agents, one mission. Book a free call ↗</a></div>
+<div class="announce gutter"><a href="outreach/"><b>NEW:</b> Team 01, the Outreach team, is live. Meet the team ↗</a></div>
 
 <header class="top">
   <div class="nav gutter">
     <a class="wordmark" href="#top" aria-label="Boring Workforce home"><span class="wm-text" aria-hidden="true">boring workforce</span><span class="cursor" aria-hidden="true"></span></a>
     <nav class="links">
-      <a href="#for">Who it’s for</a>
       <a href="#how">How it works</a>
-      <a href="#example">Example</a>
+      <a href="#agents">The workforce</a>
+      <a href="#for">Who it’s for</a>
       <a class="btn btn-soft" href="#contact">Book a call</a>
     </nav>
   </div>
@@ -155,16 +170,16 @@ footer{padding-block:22px}
 <main id="top">
   <section class="hero gutter">
     <div class="intro">
-        <h1>What does a great sales team actually spend its day on?</h1>
+        <h1>How much of your team’s week goes into work nobody wants to do?</h1>
         <div class="letter">
-          <p>Not closing. Most of it is finding the right companies, digging up the right contact, and writing the same email to a hundred strangers.</p>
-          <p>That is the boring work. It is necessary, it is repetitive, and it keeps your best people away from the conversations that win deals.</p>
-          <p>So now a team of AI agents does it all day, every day, without getting bored. One finds the businesses most likely to buy from you. One learns everything about them. One writes to them in your name. And one can post a printed letter to the best of them.</p>
-          <p><strong>Your sales team gets back to closing high-value deals.</strong></p>
+          <p>Copying details from one sheet to another. Chasing the same follow-ups. Building the same report every Monday. Hunting through lists for the next client.</p>
+          <p>That is the boring work. Every business has it. It is necessary, it is repetitive, and it quietly eats your team’s time and your money.</p>
+          <p>Boring Workforce builds teams of AI agents that take those jobs over. Each team is trained for one job, works all day without getting bored, and hands finished work back to your people.</p>
+          <p><strong>Your people get back to the work that grows the business.</strong></p>
         </div>
         <div class="ctas">
           <a class="btn btn-dark" href="#contact">Book a free call</a>
-          <a class="btn btn-soft" href="#how">See how it works</a>
+          <a class="btn btn-soft" href="#agents">Meet the workforce</a>
         </div>
     </div>
   </section>
@@ -172,61 +187,17 @@ footer{padding-block:22px}
   <section class="gutter" id="how">
     <div class="wrap split">
       <div class="side">
-        <p class="eyebrow">The Outreach team</p>
-        <h2>Four AI agents. One mission.</h2>
-        <p class="lede">The mission: put you in front of the buyers most likely to say yes. Each AI agent does one job well, then hands the work to the next.</p>
+        <p class="eyebrow">How a team works</p>
+        <h2>You name the boring job. The AI agents take it over.</h2>
+        <p class="lede">Every team in the workforce is built the same way: a few AI agents, each doing one part of the job well, passing the work along like a good team does.</p>
       </div>
       <div class="main">
         <div class="rows">
-          <div class="row"><span class="k">01 · Finder agent</span><p class="v">Spots the businesses in your chosen city or region that are most likely to buy from you.</p></div>
-          <div class="row"><span class="k">02 · Research agent</span><p class="v">Takes the Finder’s list and learns everything about each business: who to contact, their phone, email and address, why they are hot, and how to sell to them.</p></div>
-          <div class="row"><span class="k">03 · Writer agent</span><p class="v">Turns that research into a personal email for each lead and sends it in your name. No copy-paste blasts, and you approve the tone.</p></div>
-          <div class="row"><span class="k">04 · Courier agent</span><p class="v">On request, has a personalised brochure or letter printed and posted to your best leads, so it lands on their desk.</p></div>
+          <div class="row"><span class="k">01 · Pick the job</span><p class="v">Any task that is repetitive, follows clear rules, and eats hours every week.</p></div>
+          <div class="row"><span class="k">02 · Train the team</span><p class="v">The AI agents learn how your business does it: your rules, your standards, your tone.</p></div>
+          <div class="row"><span class="k">03 · Hand it over</span><p class="v">Each AI agent does its part, then passes the work to the next. All day, every day, without getting bored.</p></div>
+          <div class="row"><span class="k">04 · Get the result</span><p class="v">Finished work lands back with your people, ready to use. You stay in charge of what goes out.</p></div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="gutter" id="for">
-    <div class="wrap split">
-      <div class="side">
-        <p class="eyebrow">Built for</p>
-        <h2>Premium B2B businesses.</h2>
-      </div>
-      <div class="main">
-        <p class="big">Where one new client pays for months of work.</p>
-        <p class="lede">Firms with large deal sizes and a small number of buyers who really matter. The AI agents find those few, learn what they need, and get you in front of them.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="gutter" id="example">
-    <div class="wrap split">
-      <div class="side">
-        <p class="eyebrow">Example lead</p>
-        <h2 id="ex-title">An export freight forwarder wants more shippers.</h2>
-        <div class="tabs" role="tablist" aria-label="Example leads">
-          <button class="tab" role="tab" id="tab-freight" aria-selected="true" data-ex="freight">Freight forwarder</button>
-          <button class="tab" role="tab" id="tab-solar" aria-selected="false" data-ex="solar">Solar installer</button>
-          <button class="tab" role="tab" id="tab-gift" aria-selected="false" data-ex="gift">Corporate gifting</button>
-        </div>
-        <p class="brief" id="ex-brief">Brief: “Export freight forwarder in Kochi. Find exporters who ship every month.” This is the kind of lead the team hands back.</p>
-      </div>
-      <div class="main">
-        <div class="lead" role="tabpanel" aria-live="polite">
-          <div class="lead-head">
-            <div><h3 id="lc-name">Sample Spice Exports Pvt Ltd</h3><p id="lc-sub">Spice exporter · ships to the Gulf and Europe</p></div>
-            <span class="hot">HOT LEAD</span>
-          </div>
-          <dl>
-            <div class="f"><dt>Contact</dt><dd id="lc-contact">Export &amp; Logistics Manager</dd></div>
-            <div class="f"><dt>Phone</dt><dd>+91 98XXX XXXXX</dd></div>
-            <div class="f"><dt>Email</dt><dd id="lc-email">exports@samplespice.example</dd></div>
-            <div class="f"><dt>Why hot</dt><dd id="lc-why">Ships every month, has just added new buyers in Europe, and uses more than one forwarder, so they are actively comparing rates.</dd></div>
-            <div class="f"><dt>How to sell</dt><dd id="lc-how">Open with a rate comparison on their busiest lane, Kochi to Jebel Ali. Offer to handle export documents and suggest one trial shipment.</dd></div>
-          </dl>
-        </div>
-        <p class="note">Sample data for illustration only. Not a real company.</p>
       </div>
     </div>
   </section>
@@ -239,10 +210,23 @@ footer{padding-block:22px}
       </div>
       <div class="main">
         <div class="rows">
-          <div class="row"><span class="k">Team 01</span><p class="v">Outreach team · four AI agents <span class="tag live">Live</span></p></div>
+          <div class="row"><span class="k">Team 01</span><div class="v"><p>Outreach team · four AI agents <span class="tag live">Live</span></p><p class="lede" style="margin-top:6px;font-size:16px">Finds the businesses most likely to buy from you, learns everything about them, and reaches out in your name.</p><p class="more"><a class="btn btn-line" href="outreach/">Meet the Outreach team →</a></p></div></div>
           <div class="row"><span class="k">Team 02</span><p class="v">In the workshop. The next team of AI agents is being trained right now. <span class="tag">Coming soon</span></p></div>
           <div class="row"><span class="k">Team 03</span><p class="v">Your boring job. Have a task your staff hates doing? <a href="#suggest" id="suggestLink">Suggest it</a> and it might become the next team’s job.</p></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gutter" id="for">
+    <div class="wrap split">
+      <div class="side">
+        <p class="eyebrow">Built for</p>
+        <h2>Premium B2B businesses.</h2>
+      </div>
+      <div class="main">
+        <p class="big">Where your team’s time is worth too much to spend on busywork.</p>
+        <p class="lede">Firms with skilled people, large deals and clients who expect care. The AI agents take the repetitive jobs off their desks, so that skill goes where it earns.</p>
       </div>
     </div>
   </section>
@@ -252,7 +236,7 @@ footer{padding-block:22px}
       <div class="side">
         <p class="eyebrow">Book a call</p>
         <h2>Let the AI agents do the boring work.</h2>
-        <p class="sub">You close the deals. Book a free call and see what the AI agents would find for your business.</p>
+        <p class="sub">Your people do the work that matters. Book a free call and tell the AI agents which job to take over.</p>
         <p class="based">Based in Calicut, Kerala.</p>
       </div>
       <div class="main">
@@ -265,19 +249,16 @@ footer{padding-block:22px}
           <div class="field"><label for="f-phone">Phone or WhatsApp</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91" required></div>
           <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
         </div>
-        <div class="field"><label for="f-city">City or region to target</label><input id="f-city" name="city" placeholder="e.g. Calicut, all of Kerala"></div>
         <div class="field">
           <span class="fl" id="lbl-int">Interested in</span>
           <div class="checks" role="group" aria-labelledby="lbl-int">
-            <label class="chk"><input type="checkbox" id="i-find" value="Lead Finder"><span>Finder</span></label>
-            <label class="chk"><input type="checkbox" id="i-enrich" value="Lead Enrichment"><span>Research</span></label>
-            <label class="chk"><input type="checkbox" id="i-email" value="Personalised Email"><span>Writer</span></label>
-            <label class="chk"><input type="checkbox" id="i-print" value="Printed Brochure"><span>Courier</span></label>
+            <label class="chk"><input type="checkbox" id="i-outreach" value="Outreach team"><span>Outreach team</span></label>
+            <label class="chk"><input type="checkbox" id="i-custom" value="Another boring job"><span>Another boring job</span></label>
           </div>
         </div>
         <div class="two">
-          <div class="field"><label for="f-msg">What do you sell, and who buys it?</label><textarea id="f-msg" name="message" placeholder="e.g. We install rooftop solar and want factories in Coimbatore."></textarea></div>
-          <div class="field" id="suggest"><label for="f-suggest">Suggest a boring job (optional)</label><textarea id="f-suggest" name="suggestion" placeholder="e.g. Every week we copy invoice details into our accounts by hand."></textarea></div>
+          <div class="field"><label for="f-msg">What does your business do?</label><textarea id="f-msg" name="message" placeholder="e.g. We install rooftop solar for factories across Kerala."></textarea></div>
+          <div class="field" id="suggest"><label for="f-suggest">Which boring job eats your team’s time? (optional)</label><textarea id="f-suggest" name="suggestion" placeholder="e.g. Every week we copy invoice details into our accounts by hand."></textarea></div>
         </div>
         <div><button class="btn btn-dark" type="submit" id="f-submit">Book a free call</button></div>
         <p class="form-msg" id="formMsg" hidden></p>
@@ -288,39 +269,24 @@ footer{padding-block:22px}
 </main>
 
 <footer class="gutter">
-  <div class="foot mono"><span>© 2026 Boring Workforce</span><span>The AI agents do the boring work</span></div>
+  <div class="foot mono"><span>© 2026 Boring Workforce</span><a href="outreach/">Team 01 · Outreach</a><span>The AI agents do the boring work</span></div>
 </footer>
-
 <script>
 (function(){
   const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbwWjZz3r1Rqqz9nHU1ww9t836gt5s1h_5FEtp-WBAz-foI-D3i2H0fm7DDYlCTncizD/exec";
 
-  var EX = {
-    freight:{title:'An export freight forwarder wants more shippers.',brief:'Brief: “Export freight forwarder in Kochi. Find exporters who ship every month.” This is the kind of lead the team hands back.',name:'Sample Spice Exports Pvt Ltd',sub:'Spice exporter · ships to the Gulf and Europe',contact:'Export & Logistics Manager',email:'exports@samplespice.example',why:'Ships every month, has just added new buyers in Europe, and uses more than one forwarder, so they are actively comparing rates.',how:'Open with a rate comparison on their busiest lane, Kochi to Jebel Ali. Offer to handle export documents and suggest one trial shipment.'},
-    solar:{title:'A solar installer wants bigger rooftop projects.',brief:'Brief: “Rooftop solar firm. Find factories in Coimbatore with high power bills.” This is the kind of lead the team hands back.',name:'Sample Textile Mills Ltd',sub:'Spinning mill · two shifts · large flat roof',contact:'Plant Head / Director',email:'plant@sampletextiles.example',why:'Around 50,000 sq ft of open flat roof, runs two shifts a day, and pays commercial power rates. Rooftop solar would pay back fast here.',how:'Lead with a payback estimate on their own power bill. Offer ownership and pay-per-unit options, and explain net metering in plain numbers.'},
-    gift:{title:'A corporate gifting firm wants company buyers.',brief:'Brief: “Corporate gifting business. Find companies in our city that buy gifts in bulk.” This is the kind of lead the team hands back.',name:'Sample Tech Pvt Ltd',sub:'IT company · 120 staff · same city',contact:'HR & Admin Manager',email:'hr@sampletech.example',why:'Hiring fast, opening a second office this year, and hosts a yearly client meet. Companies this size buy client gifts and new-joiner kits.',how:'Pitch branded client gift boxes for their annual client meet, plus a welcome-kit bundle for new hires, priced per head with office delivery.'}
-  };
-  var map = {title:'ex-title',brief:'ex-brief',name:'lc-name',sub:'lc-sub',contact:'lc-contact',email:'lc-email',why:'lc-why',how:'lc-how'};
-  var tabs = document.querySelectorAll('.tab');
-  tabs.forEach(function(t){
-    t.addEventListener('click', function(){
-      tabs.forEach(function(o){ o.setAttribute('aria-selected', o === t ? 'true' : 'false'); });
-      var d = EX[t.dataset.ex];
-      Object.keys(map).forEach(function(k){ document.getElementById(map[k]).textContent = d[k]; });
-    });
-  });
-
-  document.getElementById('suggestLink').addEventListener('click', function(e){
+  var suggestLink = document.getElementById('suggestLink');
+  if(suggestLink){ suggestLink.addEventListener('click', function(e){
     e.preventDefault();
     document.getElementById('suggest').scrollIntoView({behavior:'smooth', block:'center'});
     setTimeout(function(){ document.getElementById('f-suggest').focus({preventScroll:true}); }, 400);
-  });
+  }); }
 
   var form = document.getElementById('callForm');
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var msg = document.getElementById('formMsg');
-    var val = function(id){ return document.getElementById(id).value.trim(); };
+    var val = function(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; };
     if(!val('f-name') || !val('f-phone')){
       msg.textContent = 'Please add your name and a phone number so we can call you back.';
       msg.hidden = false; return;
