@@ -356,7 +356,8 @@ h2,.cta h2{font-size:clamp(28px,3.6vw,36px);font-weight:700;line-height:1.12;let
           <div class="tabs" role="tablist" aria-label="Example leads" style="margin-top:0">
             <button class="tab" role="tab" id="tab-freight" aria-selected="true" data-ex="freight">Freight forwarder</button>
             <button class="tab" role="tab" id="tab-solar" aria-selected="false" data-ex="solar">Solar installer</button>
-            <button class="tab" role="tab" id="tab-gift" aria-selected="false" data-ex="gift">Corporate gifting</button>
+            <button class="tab" role="tab" id="tab-gift" aria-selected="false" data-ex="gift">Corporate gift seller</button>
+            <button class="tab" role="tab" id="tab-land" aria-selected="false" data-ex="land">Landscaping firm</button>
           </div>
           <p class="brief" id="ex-brief">Brief: “Export freight forwarder in Kochi. Find exporters who ship every month.” This is the buyer card you get back, plus the email and WhatsApp message written for them.</p>
         </div>
@@ -470,7 +471,11 @@ h2,.cta h2{font-size:clamp(28px,3.6vw,36px);font-weight:700;line-height:1.12;let
     gift:{title:'A corporate gifting firm wants company buyers.',brief:'Brief: “Corporate gifting business. Find companies in our city that buy gifts in bulk.” This is the buyer card you get back, plus the email and WhatsApp message written for them.',name:'Sample Tech Pvt Ltd',sub:'IT company · 120 staff · same city',contact:'HR & Admin Manager',email:'hr@sampletech.example',addr:'Cyberpark, Calicut, Kerala',why:'Hiring fast, opening a second office this year, and hosts a yearly client meet. Companies this size buy client gifts and new-joiner kits.',how:'Pitch branded client gift boxes for their annual client meet, plus a welcome-kit bundle for new hires, priced per head with office delivery.',
       subj:'Gift boxes for your client meet, and kits for new joiners',
       body:['Hello,','Congratulations on the new office. With the team growing and your annual client meet coming up, I thought this might be useful.','We put together branded client gift boxes and new-joiner welcome kits, priced per head and delivered to your office. Happy to send a few sample options with prices for both.','Regards,\n[Your name], [Your company]'],
-      wa:'Hello, this is [Your name] from [Your company]. Congratulations on the new office!\n\nFor your client meet and new joiners, we make branded gift boxes and welcome kits, priced per head and delivered to your office. Shall I send a few options with prices?',waco:'Sample Tech'}
+      wa:'Hello, this is [Your name] from [Your company]. Congratulations on the new office!\n\nFor your client meet and new joiners, we make branded gift boxes and welcome kits, priced per head and delivered to your office. Shall I send a few options with prices?',waco:'Sample Tech'},
+    land:{title:'A landscaping firm wants villa builders as partners.',brief:'Brief: “Landscaping and paving company. Find architects and builders in Malappuram who build villas.” This is the buyer card you get back, plus the email and WhatsApp message written for them.',name:'Sample Villa Builders',sub:'Architects and villa builders · Malappuram',contact:'Founder',email:'hello@samplevillas.example',addr:'Malappuram, Kerala',why:'Designs and builds villas and renovations across the district. Every handover needs a compound, driveway and garden finished.',how:'Approach as a specialist paving and garden partner for their villa handovers. Offer to quote the garden and driveway on their next project.',
+      subj:'Gardens and driveways for your villa handovers',
+      body:['Hello,','I came across your recent villa projects in Malappuram. Each one needs a finished compound, driveway and garden before handover, and that last stage often holds things up.','We do natural stone paving, garden design and artificial grass for villas, and we can work to your drawings and your handover dates. Would it help if we quoted the garden and driveway on your next project?','Regards,\n[Your name], [Your company]'],
+      wa:'Hello, this is [Your name] from [Your company]. I saw your recent villa projects in Malappuram.\n\nWe do stone paving, garden design and artificial grass for villa handovers, working to your drawings and dates. Can we quote the garden and driveway on your next project?',waco:'Sample Villa Builders'}
   };
   var CARD = {
     freight:{status:'Interested',stc:'ok',note:'Wants a rate for their next Jebel Ali shipment. Follow up next week with the rate sheet.',score:86,sub:'Spice exporter · Industrial area, Kochi · about 120 staff',dm:'Sample name',title:'Export & Logistics Manager',mobile:'+91 98XXX XXXXX',email:'exports@samplespice.example',also:'Sample name, Director of Operations',web:'samplespice.example',hours:'Mon–Sat 9 am–6 pm',
@@ -487,7 +492,12 @@ h2,.cta h2{font-size:clamp(28px,3.6vw,36px);font-weight:700;line-height:1.12;let
       why:'Hiring fast, opening a second office this year, and hosts a yearly client meet. Companies this size buy client gifts and new-joiner kits.',
       signals:['Hiring for 20+ roles','Second office opening this year','Yearly client meet'],
       pitch:['Client gift boxes','New-joiner welcome kits','Branded diaries and bottles'],
-      how:'Pitch branded client gift boxes for their annual client meet, plus a welcome-kit bundle for new hires, priced per head with office delivery.'}
+      how:'Pitch branded client gift boxes for their annual client meet, plus a welcome-kit bundle for new hires, priced per head with office delivery.'},
+    land:{status:'Not visited',stc:'warn',note:'Ask which villa is next in line for handover. Bring paving and grass samples to the first meeting.',score:72,sub:'Architects and villa builders · Malappuram · design and build',dm:'Sample name',title:'Founder & CEO',mobile:'+91 97XXX XXXXX',email:'hello@samplevillas.example',also:'Sample name, Site Engineer',web:'samplevillas.example',hours:'Mon–Sat 9 am–6 pm',
+      why:'Designs and builds villas, extensions and renovations across the district. Every handover needs a compound, driveway and garden finished, so a paving and garden partner fits right in.',
+      signals:['Several new villas finished in the last two years','Works across many towns in the district','Every handover needs a garden and driveway'],
+      pitch:['Natural stone paving','Garden design','Artificial grass','Pebble landscaping','Stone cladding'],
+      how:'Approach as a specialist paving and garden partner, not a competitor. Offer to quote the garden and driveway on their next villa, at the design stage or before handover.'}
   };
   var ICON = {
     nav:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
