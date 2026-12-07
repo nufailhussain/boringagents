@@ -236,6 +236,22 @@ footer{padding-block:22px}
 @media (max-width:900px){.op-agents{grid-template-columns:repeat(2,minmax(0,1fr))}.op-agent:nth-child(2){border-right:0}.op-agent:nth-child(3){padding-left:0}.op-agent:nth-child(n+3){border-top:1px solid var(--line)}.op-ex{grid-template-columns:1fr}.op-head{grid-template-columns:1fr}}
 @media (max-width:760px){.op-steps{grid-template-columns:1fr;gap:20px;padding-left:30px}.op-steps::before{left:4px;right:auto;top:0;bottom:0;width:1px;height:auto}.op-steps li{padding-top:0}.op-steps li::before{left:-30px;top:7px}}
 @media (max-width:600px){.op-letter{columns:1}.op-get{grid-template-columns:1fr}.op-agents{grid-template-columns:1fr}.op-agent,.op-agent+.op-agent{padding-left:0;border-right:0}.op-agent:nth-child(n+2){border-top:1px solid var(--line)}}
+/* Sample WhatsApp chat (Writer agent) */
+.wa{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.wa-top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.wa-back{color:var(--muted);font-size:18px;line-height:1}
+.wa-av{width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--muted);flex:none}
+.wa-who{min-width:0;line-height:1.3}
+.wa-who b{display:block;font-size:14.5px}
+.wa-who span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa-chat{background:var(--card);background-image:radial-gradient(#E3E1D8 1px,transparent 1px);background-size:14px 14px;padding:16px 14px 12px;display:flex;flex-direction:column;gap:12px}
+.wa-day{align-self:center;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:#fff;color:var(--muted);border-radius:5px;padding:3px 8px}
+.wa-hint{align-self:center;text-align:center;font-size:12.5px;color:var(--muted);background:#FBEFDF;border-radius:6px;padding:6px 10px;max-width:300px}
+.wa-bar{display:flex;align-items:flex-end;gap:8px}
+.wa-box{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:14.5px;line-height:1.5;white-space:pre-line}
+.wa-send{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.wa-send svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wa-cap{font-size:13.5px;color:var(--muted);margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -325,7 +341,7 @@ footer{padding-block:22px}
             <button class="tab" role="tab" id="tab-solar" aria-selected="false" data-ex="solar">Solar installer</button>
             <button class="tab" role="tab" id="tab-gift" aria-selected="false" data-ex="gift">Corporate gifting</button>
           </div>
-          <p class="brief" id="ex-brief">Brief: “Export freight forwarder in Kochi. Find exporters who ship every month.” This is the buyer card the AI agents hand back, and the email they send.</p>
+          <p class="brief" id="ex-brief">Brief: “Export freight forwarder in Kochi. Find exporters who ship every month.” This is the buyer card the AI agents hand back, plus the email and WhatsApp message they write.</p>
         </div>
       </div>
       <div class="op-ex" role="tabpanel" aria-live="polite">
@@ -334,10 +350,21 @@ footer{padding-block:22px}
         <article class="lc" id="lc" aria-label="Sample buyer card"></article>
         </div>
         <div>
-        <p class="out-label">From the Writer agent</p>
+        <p class="out-label">A personal email for this buyer</p>
+        <p class="wa-cap">The Writer agent writes this email from the research on this buyer, and sends it in your name once you approve the tone.</p>
         <div class="mail">
           <div class="mh"><p><span>To</span><b id="m-to">Export &amp; Logistics Manager</b></p><p><span>Subject</span><b id="m-subj">A rate to compare on Kochi to Jebel Ali</b></p></div>
           <div class="mb" id="m-body"></div>
+        </div>
+        <p class="out-label">And a ready-made WhatsApp message</p>
+        <p class="wa-cap">Tap WhatsApp on the buyer card. WhatsApp opens with this message already typed. You just press send.</p>
+        <div class="wa" aria-label="Sample WhatsApp message">
+          <div class="wa-top"><span class="wa-back" aria-hidden="true">&#8249;</span><span class="wa-av" aria-hidden="true">SN</span><div class="wa-who"><b>Sample name</b><span id="wa-sub">Export &amp; Logistics Manager · Sample Spice Exports</span></div></div>
+          <div class="wa-chat">
+            <span class="wa-day">Today</span>
+            <span class="wa-hint">Message ready. Read it, then press send.</span>
+            <div class="wa-bar"><div class="wa-box" id="wa-msg"></div><span class="wa-send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/></svg></span></div>
+          </div>
         </div>
         <p class="note">Sample data for illustration only. Not a real company.</p>
         </div>
@@ -403,15 +430,18 @@ footer{padding-block:22px}
   const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbwWjZz3r1Rqqz9nHU1ww9t836gt5s1h_5FEtp-WBAz-foI-D3i2H0fm7DDYlCTncizD/exec";
 
   var EX = {
-    freight:{title:'An export freight forwarder wants more shippers.',brief:'Brief: “Export freight forwarder in Kochi. Find exporters who ship every month.” This is the buyer card the AI agents hand back, and the email they send.',name:'Sample Spice Exports Pvt Ltd',sub:'Spice exporter · ships to the Gulf and Europe',contact:'Export & Logistics Manager',email:'exports@samplespice.example',addr:'Industrial area, Kochi, Kerala',why:'Ships every month, has just added new buyers in Europe, and uses more than one forwarder, so they are actively comparing rates.',how:'Open with a rate comparison on their busiest lane, Kochi to Jebel Ali. Offer to handle export documents and suggest one trial shipment.',
+    freight:{title:'An export freight forwarder wants more shippers.',brief:'Brief: “Export freight forwarder in Kochi. Find exporters who ship every month.” This is the buyer card the AI agents hand back, plus the email and WhatsApp message they write.',name:'Sample Spice Exports Pvt Ltd',sub:'Spice exporter · ships to the Gulf and Europe',contact:'Export & Logistics Manager',email:'exports@samplespice.example',addr:'Industrial area, Kochi, Kerala',why:'Ships every month, has just added new buyers in Europe, and uses more than one forwarder, so they are actively comparing rates.',how:'Open with a rate comparison on their busiest lane, Kochi to Jebel Ali. Offer to handle export documents and suggest one trial shipment.',
       subj:'A rate to compare on Kochi to Jebel Ali',
-      body:['Hello,','I noticed Sample Spice Exports has added new buyers in Europe this year. With shipments going out every month, rates on the Kochi to Jebel Ali lane add up quickly.','We move containers on that lane every week and handle the export documents from start to finish. Would a side-by-side rate on your next shipment be useful? If it beats what you pay now, you could try us on one trial shipment.','Regards,\n[Your name], [Your company]']},
-    solar:{title:'A solar installer wants bigger rooftop projects.',brief:'Brief: “Rooftop solar firm. Find factories in Coimbatore with high power bills.” This is the buyer card the AI agents hand back, and the email they send.',name:'Sample Textile Mills Ltd',sub:'Spinning mill · two shifts · large flat roof',contact:'Plant Head / Director',email:'plant@sampletextiles.example',addr:'SIDCO estate, Coimbatore, Tamil Nadu',why:'Around 50,000 sq ft of open flat roof, runs two shifts a day, and pays commercial power rates. Rooftop solar would pay back fast here.',how:'Lead with a payback estimate on their own power bill. Offer ownership and pay-per-unit options, and explain net metering in plain numbers.',
+      body:['Hello,','I noticed Sample Spice Exports has added new buyers in Europe this year. With shipments going out every month, rates on the Kochi to Jebel Ali lane add up quickly.','We move containers on that lane every week and handle the export documents from start to finish. Would a side-by-side rate on your next shipment be useful? If it beats what you pay now, you could try us on one trial shipment.','Regards,\n[Your name], [Your company]'],
+      wa:'Hello, this is [Your name] from [Your company]. I saw that Sample Spice Exports has added new buyers in Europe.\n\nWe move containers from Kochi to Jebel Ali every week and handle all the export documents. Can I send you a rate for your next shipment, so you can compare?',waco:'Sample Spice Exports'},
+    solar:{title:'A solar installer wants bigger rooftop projects.',brief:'Brief: “Rooftop solar firm. Find factories in Coimbatore with high power bills.” This is the buyer card the AI agents hand back, plus the email and WhatsApp message they write.',name:'Sample Textile Mills Ltd',sub:'Spinning mill · two shifts · large flat roof',contact:'Plant Head / Director',email:'plant@sampletextiles.example',addr:'SIDCO estate, Coimbatore, Tamil Nadu',why:'Around 50,000 sq ft of open flat roof, runs two shifts a day, and pays commercial power rates. Rooftop solar would pay back fast here.',how:'Lead with a payback estimate on their own power bill. Offer ownership and pay-per-unit options, and explain net metering in plain numbers.',
       subj:'What your roof could save on the power bill',
-      body:['Hello,','Your mill runs two shifts on commercial power rates, and has one of the larger flat roofs in the estate. That is usually a strong case for rooftop solar.','We can work out a payback estimate from your own power bill, with both ownership and pay-per-unit options, and explain net metering in plain numbers. Could I send that over this week?','Regards,\n[Your name], [Your company]']},
-    gift:{title:'A corporate gifting firm wants company buyers.',brief:'Brief: “Corporate gifting business. Find companies in our city that buy gifts in bulk.” This is the buyer card the AI agents hand back, and the email they send.',name:'Sample Tech Pvt Ltd',sub:'IT company · 120 staff · same city',contact:'HR & Admin Manager',email:'hr@sampletech.example',addr:'Cyberpark, Calicut, Kerala',why:'Hiring fast, opening a second office this year, and hosts a yearly client meet. Companies this size buy client gifts and new-joiner kits.',how:'Pitch branded client gift boxes for their annual client meet, plus a welcome-kit bundle for new hires, priced per head with office delivery.',
+      body:['Hello,','Your mill runs two shifts on commercial power rates, and has one of the larger flat roofs in the estate. That is usually a strong case for rooftop solar.','We can work out a payback estimate from your own power bill, with both ownership and pay-per-unit options, and explain net metering in plain numbers. Could I send that over this week?','Regards,\n[Your name], [Your company]'],
+      wa:'Hello, this is [Your name] from [Your company]. Your mill runs two shifts and has a large flat roof, which is a strong case for rooftop solar.\n\nIf you share last month’s power bill, I can send a simple payback estimate. Would that help?',waco:'Sample Textile Mills'},
+    gift:{title:'A corporate gifting firm wants company buyers.',brief:'Brief: “Corporate gifting business. Find companies in our city that buy gifts in bulk.” This is the buyer card the AI agents hand back, plus the email and WhatsApp message they write.',name:'Sample Tech Pvt Ltd',sub:'IT company · 120 staff · same city',contact:'HR & Admin Manager',email:'hr@sampletech.example',addr:'Cyberpark, Calicut, Kerala',why:'Hiring fast, opening a second office this year, and hosts a yearly client meet. Companies this size buy client gifts and new-joiner kits.',how:'Pitch branded client gift boxes for their annual client meet, plus a welcome-kit bundle for new hires, priced per head with office delivery.',
       subj:'Gift boxes for your client meet, and kits for new joiners',
-      body:['Hello,','Congratulations on the new office. With the team growing and your annual client meet coming up, I thought this might be useful.','We put together branded client gift boxes and new-joiner welcome kits, priced per head and delivered to your office. Happy to send a few sample options with prices for both.','Regards,\n[Your name], [Your company]']}
+      body:['Hello,','Congratulations on the new office. With the team growing and your annual client meet coming up, I thought this might be useful.','We put together branded client gift boxes and new-joiner welcome kits, priced per head and delivered to your office. Happy to send a few sample options with prices for both.','Regards,\n[Your name], [Your company]'],
+      wa:'Hello, this is [Your name] from [Your company]. Congratulations on the new office!\n\nFor your client meet and new joiners, we make branded gift boxes and welcome kits, priced per head and delivered to your office. Shall I send a few options with prices?',waco:'Sample Tech'}
   };
   var CARD = {
     freight:{status:'Interested',stc:'ok',note:'Wants a rate for their next Jebel Ali shipment. Follow up next week with the rate sheet.',score:86,sub:'Spice exporter · Industrial area, Kochi · about 120 staff',dm:'Sample name',title:'Export & Logistics Manager',mobile:'+91 98XXX XXXXX',email:'exports@samplespice.example',also:'Sample name, Director of Operations',web:'samplespice.example',hours:'Mon–Sat 9 am–6 pm',
@@ -453,6 +483,8 @@ footer{padding-block:22px}
     Object.keys(map).forEach(function(k){ document.getElementById(map[k]).textContent = d[k]; });
     document.getElementById('lc').innerHTML = card(d, CARD[k]);
     document.getElementById('m-to').textContent = d.contact;
+    document.getElementById('wa-msg').textContent = d.wa;
+    document.getElementById('wa-sub').textContent = CARD[k].title + ' · ' + d.waco;
     var mb = document.getElementById('m-body'); mb.innerHTML = '';
     d.body.forEach(function(t){ var p = document.createElement('p'); p.textContent = t; p.style.whiteSpace = 'pre-line'; mb.appendChild(p); });
   }
