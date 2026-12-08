@@ -93,6 +93,8 @@ h2{font-size:clamp(28px,3.6vw,36px)}
 .lede{margin-top:18px;color:var(--muted);font-size:17px;max-width:60ch}
 
 /* Example */
+.ex-head{max-width:820px;margin-bottom:36px}
+.ex-head .tabs{margin-top:16px;margin-bottom:28px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
 .tab{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:7px 12px;cursor:pointer}
 .tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -226,7 +228,7 @@ footer{padding-block:22px}
 .op-steps li::before{content:"";position:absolute;left:0;top:0;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--paper)}
 .op-steps span{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px}
 .op-steps p{font-size:16px}
-.op-ex{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;width:100%;max-width:640px;margin-inline:auto}
+.op-ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;width:100%}
 .op-ex>div{min-width:0}
 .op-ex .lead{background:#fff}
 .op-dark{text-align:center;padding-block:96px}
@@ -350,17 +352,16 @@ h2,.cta h2{font-size:clamp(28px,3.6vw,36px);font-weight:700;line-height:1.12;let
 
   <section class="gutter op-tint" id="example">
     <div class="wrap">
-      <div class="op-head">
-        <div><p class="eyebrow">Example output</p><h2 id="ex-title">An export freight forwarder wants more shippers.</h2></div>
-        <div>
-          <div class="tabs" role="tablist" aria-label="Example leads" style="margin-top:0">
-            <button class="tab" role="tab" id="tab-freight" aria-selected="true" data-ex="freight">Freight forwarder</button>
-            <button class="tab" role="tab" id="tab-solar" aria-selected="false" data-ex="solar">Solar installer</button>
-            <button class="tab" role="tab" id="tab-gift" aria-selected="false" data-ex="gift">Corporate gift seller</button>
-            <button class="tab" role="tab" id="tab-land" aria-selected="false" data-ex="land">Landscaping firm</button>
-          </div>
-          <p class="brief" id="ex-brief">Brief: “Export freight forwarder in Kochi. Find exporters who ship every month.” This is the buyer card you get back, plus the email and WhatsApp message written for them.</p>
+      <div class="ex-head">
+        <p class="eyebrow">Example output</p>
+        <div class="tabs" role="tablist" aria-label="Example leads">
+          <button class="tab" role="tab" id="tab-freight" aria-selected="true" data-ex="freight">Freight forwarder</button>
+          <button class="tab" role="tab" id="tab-solar" aria-selected="false" data-ex="solar">Solar installer</button>
+          <button class="tab" role="tab" id="tab-gift" aria-selected="false" data-ex="gift">Corporate gift seller</button>
+          <button class="tab" role="tab" id="tab-land" aria-selected="false" data-ex="land">Landscaping firm</button>
         </div>
+        <h2 id="ex-title">An export freight forwarder wants more shippers.</h2>
+        <p class="brief" id="ex-brief">Brief: “Export freight forwarder in Kochi. Find exporters who ship every month.” This is the buyer card you get back, plus the email and WhatsApp message written for them.</p>
       </div>
       <div class="op-ex" role="tabpanel" aria-live="polite">
         <div>
