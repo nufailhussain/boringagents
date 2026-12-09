@@ -217,12 +217,12 @@ footer{padding-block:22px}
 .op-agent h3{font-size:17px;letter-spacing:-.01em;margin-bottom:6px}
 .op-agent p{font-size:16px}
 .op-tint{background:transparent}
-.op-get{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.op-get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
 .op-get>div{padding-block:20px;border-top:1px solid var(--line)}
 .op-get h3{font-size:17px;letter-spacing:-.01em;margin-bottom:6px}
 .op-get p{font-size:16px}
 .op-pill{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;border:1px solid #CFCDC3;border-radius:999px;padding:2px 8px;vertical-align:4px;margin-left:6px;color:var(--muted)}
-.op-steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;position:relative}
+.op-steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
 .op-steps::before{content:"";position:absolute;left:0;right:0;top:4px;height:1px;background:var(--line)}
 .op-steps li{position:relative;padding-top:24px}
 .op-steps li::before{content:"";position:absolute;left:0;top:0;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--paper)}
@@ -325,13 +325,12 @@ h2,.cta h2{font-size:clamp(28px,3.6vw,36px);font-weight:700;line-height:1.12;let
   <section class="gutter op-tint" id="get">
     <div class="wrap">
       <div class="op-head">
-        <div><p class="eyebrow">What you get</p><h2>Start with one, or get all three.</h2></div>
-        <p class="lede">Choose 1 if you only want the list of buyers. Choose 1 and 2 to also get messages ready to send. Choose 1, 2 and 3 to add printed letters as well.</p>
+        <div><p class="eyebrow">What you get</p><h2>One simple service. Everything included.</h2></div>
+        <p class="lede">You get the buyers and the messages together: a researched list of hot buyers, with a personal email and WhatsApp message ready for each one.</p>
       </div>
       <div class="op-get">
-        <div><span class="op-num">1</span><h3>Hot buyers, fully researched</h3><p>A list of the buyers in your chosen city or area most likely to want what you sell. For each one: the right person to contact, their phone, email and address, why they are likely to buy right now, and how to sell to them.</p></div>
-        <div><span class="op-num">2</span><h3>Ready-made emails and WhatsApp messages</h3><p>For every lead, a personal email and a personal WhatsApp message, each written just for that buyer. Nothing to type. Tap Email or WhatsApp on the lead and send it from your own email or WhatsApp with one click. Replies come straight to you.</p></div>
-        <div><span class="op-num">3</span><h3>Printed letters and personalised brochures <span class="op-pill">On request</span></h3><p>A personalised letter or brochure printed and posted to your best buyers, so it lands on their desk.</p></div>
+        <div><span class="op-num">Included</span><h3>Hot buyers, fully researched</h3><p>A list of the buyers in your chosen city or area most likely to want what you sell. For each one: the right person to contact, their phone, email and address, why they are likely to buy right now, and how to sell to them.</p></div>
+        <div><span class="op-num">Included</span><h3>Ready-made emails and WhatsApp messages</h3><p>For every lead, a personal email and a personal WhatsApp message, each written just for that buyer. Nothing to type. Tap Email or WhatsApp on the lead and send it from your own email or WhatsApp with one click. Replies come straight to you.</p></div>
       </div>
     </div>
   </section>
@@ -344,8 +343,7 @@ h2,.cta h2{font-size:clamp(28px,3.6vw,36px);font-weight:700;line-height:1.12;let
         <li><span>Step 1 · Your brief</span><p>You tell us what you sell, who buys it, and which city or area to look in.</p></li>
         <li><span>Step 2 · Buyer list</span><p>We find the hot buyers and research each one. You get the list and check it.</p></li>
         <li><span>Step 3 · Messages</span><p>We write a personal email and WhatsApp message for each buyer. You send each one with one click.</p></li>
-        <li><span>Step 4 · Letters</span><p>If you chose it, a printed letter or brochure is posted to your best buyers.</p></li>
-        <li><span>Step 5 · Replies</span><p>Interested buyers reply to you. You take the calls and close the deals.</p></li>
+        <li><span>Step 4 · Replies</span><p>Interested buyers reply to you. You take the calls and close the deals.</p></li>
       </ol>
     </div>
   </section>
@@ -436,14 +434,6 @@ h2,.cta h2{font-size:clamp(28px,3.6vw,36px);font-weight:700;line-height:1.12;let
           <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
         </div>
         <div class="field"><label for="f-city">City or region to target</label><input id="f-city" name="city" placeholder="e.g. Calicut, all of Kerala"></div>
-        <div class="field">
-          <span class="fl" id="lbl-int">Interested in</span>
-          <div class="checks" role="group" aria-labelledby="lbl-int">
-            <label class="chk"><input type="checkbox" id="i-find" value="1. Hot buyers, fully researched"><span>1. Buyer list</span></label>
-            <label class="chk"><input type="checkbox" id="i-email" value="2. Ready-made emails and WhatsApp messages"><span>2. Ready-made messages</span></label>
-            <label class="chk"><input type="checkbox" id="i-print" value="3. Printed letters and brochures"><span>3. Printed letters</span></label>
-          </div>
-        </div>
         <div class="field"><label for="f-msg">What do you sell, and who buys it?</label><textarea id="f-msg" name="message" placeholder="e.g. We install rooftop solar and want factories in Coimbatore."></textarea></div>
         <div><button class="btn btn-dark" type="submit" id="f-submit">Book a free call</button></div>
         <p class="form-msg" id="formMsg" hidden></p>
