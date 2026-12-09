@@ -209,7 +209,7 @@ footer{padding-block:22px}
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
 .op-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 80px;align-items:end;margin-bottom:40px}
 .op-head .lede{margin-top:0}
-.op-agents{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.op-agents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .op-agent{padding:20px 22px 20px 0;border-right:1px solid var(--line)}
 .op-agent+.op-agent{padding-left:22px}
 .op-agent:last-child{border-right:0}
@@ -236,7 +236,7 @@ footer{padding-block:22px}
 .op-dark .big{margin-top:18px}
 .op-dark .lede{margin:14px auto 0}
 
-@media (max-width:900px){.op-get{grid-template-columns:1fr}.op-agents{grid-template-columns:repeat(2,minmax(0,1fr))}.op-agent:nth-child(2){border-right:0}.op-agent:nth-child(3){padding-left:0}.op-agent:nth-child(n+3){border-top:1px solid var(--line)}.op-ex{grid-template-columns:1fr}.op-head{grid-template-columns:1fr}}
+@media (max-width:900px){.op-get{grid-template-columns:1fr}.op-agents{grid-template-columns:1fr}.op-agent,.op-agent+.op-agent{padding-left:0;border-right:0}.op-agent:nth-child(n+2){border-top:1px solid var(--line)}.op-ex{grid-template-columns:1fr}.op-head{grid-template-columns:1fr}}
 @media (max-width:760px){.op-steps{grid-template-columns:1fr;gap:20px;padding-left:30px}.op-steps::before{left:4px;right:auto;top:0;bottom:0;width:1px;height:auto}.op-steps li{padding-top:0}.op-steps li::before{left:-30px;top:7px}}
 @media (max-width:600px){.op-letter{columns:1}.op-get{grid-template-columns:1fr}.op-agents{grid-template-columns:1fr}.op-agent,.op-agent+.op-agent{padding-left:0;border-right:0}.op-agent:nth-child(n+2){border-top:1px solid var(--line)}}
 /* Sample WhatsApp chat (Writer agent) */
@@ -315,9 +315,8 @@ h2,.cta h2{font-size:clamp(28px,3.6vw,36px);font-weight:700;line-height:1.12;let
       </div>
       <div class="op-agents">
         <div class="op-agent"><span class="op-num">01</span><h3>We find the right buyers for you</h3><p>We pick out the buyers in your chosen city or area who are most likely to want what you sell, and the right person to talk to at each one.</p></div>
-        <div class="op-agent"><span class="op-num">02</span><h3>We reach out on your behalf</h3><p>We write a personal email and WhatsApp message for each buyer. You send it from your own email or WhatsApp with one click. No copy-paste blasts.</p></div>
-        <div class="op-agent"><span class="op-num">03</span><h3>Interested buyers get in touch with you</h3><p>Replies come straight to your inbox or phone. No cold calling, no chasing.</p></div>
-        <div class="op-agent"><span class="op-num">04</span><h3>You only talk to people ready to buy</h3><p>Your time goes to real conversations and closing deals, not to people who were never going to buy.</p></div>
+        <div class="op-agent"><span class="op-num">02</span><h3>We write personal messages and emails on your behalf</h3><p>We write a personal email and WhatsApp message for each buyer. You send it from your own email or WhatsApp with one click. No copy-paste blasts.</p></div>
+        <div class="op-agent"><span class="op-num">03</span><h3>Buyers get back to you</h3><p>Interested buyers reply straight to your inbox or phone. No cold calling, no chasing.</p></div>
       </div>
     </div>
   </section>
